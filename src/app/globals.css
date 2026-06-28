@@ -1,26 +1,270 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ */
+/*  Blooming Tales — Design Tokens (adapted from the Pa'lais system)   */
+/* ------------------------------------------------------------------ */
+@theme {
+  /* Brand palette */
+  --color-deep-indigo: #234386;
+  --color-honey-gold: #ffc400;
+  --color-burnt-orange: #ed7328;
+  --color-sky-blue: #6aa8dc;
+  --color-warm-sand: #d2b68c;
+  --color-mint-sage: #a2d3a6;
+  --color-ink-black: #000000;
+  --color-pure-white: #ffffff;
+  --color-cream-paper: #fbf9f6;
+  --color-soft-shadow: #d6d6d6;
+
+  /* Font families — fed by next/font variables defined on <html> */
+  --font-display: var(--font-bebas), "Bebas Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-hero: var(--font-oswald), "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-mega: var(--font-playfair), "Playfair Display", ui-serif, Georgia, serif;
+  --font-label: var(--font-jost), "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-caveat), "Caveat", ui-serif, cursive;
+  --font-body: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale */
+  --text-caption: 12px;
+  --text-body-sm: 14px;
+  --text-body: 16px;
+  --text-subheading: 24px;
+  --text-heading-sm: 32px;
+  --text-heading: 46px;
+  --text-heading-lg: 56px;
+  --text-display: 88px;
+
+  /* Radius */
+  --radius-tag: 16px;
+  --radius-card: 8px;
+  --radius-input: 8px;
+  --radius-pill: 32px;
+
+  /* Shadows */
+  --shadow-card: rgba(0, 0, 0, 0.16) -14px 10px 49px 0px;
+  --shadow-soft: rgba(0, 0, 0, 0.05) 0px 20px 27px 0px;
+
+  /* Layout */
+  --spacing-section: 96px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream-paper);
+  color: var(--color-ink-black);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-honey-gold);
+  color: var(--color-deep-indigo);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Typographic helpers                                                */
+/* ------------------------------------------------------------------ */
+.font-display { font-family: var(--font-display); }
+.font-hero { font-family: var(--font-hero); }
+.font-mega { font-family: var(--font-mega); }
+.font-label { font-family: var(--font-label); }
+.font-script { font-family: var(--font-script); }
+.font-body { font-family: var(--font-body); }
+
+/* Eyebrow / section tag — aggressively tracked, all-caps */
+.eyebrow {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  font-size: var(--text-caption);
+  font-weight: 500;
+}
+
+/* Display headline default rhythm */
+.display-tight {
+  font-family: var(--font-display);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Components                                                         */
+/* ------------------------------------------------------------------ */
+
+/* Primary filled indigo pill button */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--color-deep-indigo);
+  color: var(--color-pure-white);
+  border-radius: var(--radius-pill);
+  padding: 16px 36px;
+  font-family: var(--font-label);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+.btn-primary:hover {
+  background-color: #1b3469;
+  transform: translateY(-2px);
+}
+
+/* Outlined burnt-orange secondary pill button */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: transparent;
+  color: var(--color-burnt-orange);
+  border: 2px solid var(--color-burnt-orange);
+  border-radius: var(--radius-pill);
+  padding: 14px 34px;
+  font-family: var(--font-label);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.btn-outline:hover {
+  background-color: var(--color-burnt-orange);
+  color: var(--color-pure-white);
+  transform: translateY(-2px);
+}
+
+/* Ghost link on dark surfaces */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--color-pure-white);
+  color: var(--color-deep-indigo);
+  border-radius: var(--radius-pill);
+  padding: 16px 36px;
+  font-family: var(--font-label);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 500;
+  transition: transform 0.25s ease;
+}
+.btn-ghost:hover { transform: translateY(-2px); }
+
+/* Hairline-bordered card on cream/white */
+.card-hairline {
+  background-color: var(--color-pure-white);
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hairline:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card);
+}
+
+.shell {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Decorative floating animation for blobs */
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(3deg); }
+}
+.animate-drift { animation: drift 9s ease-in-out infinite; }
+
+@keyframes drift-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(16px) rotate(-3deg); }
+}
+.animate-drift-slow { animation: drift-slow 12s ease-in-out infinite; }
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+  will-change: transform;
+}
+
+/* Gentle reveal */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise { animation: rise 0.7s ease both; }
+
+/* Scroll-triggered reveal (driven by <Reveal>) */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 28px));
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Slow zoom for hero video / background imagery */
+@keyframes kenburns {
+  from { transform: scale(1.08); }
+  to { transform: scale(1.16); }
+}
+.animate-kenburns { animation: kenburns 18s ease-in-out infinite alternate; }
+
+/* Image frame with hover zoom */
+.media-frame {
+  overflow: hidden;
+}
+.media-frame img,
+.media-zoom {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .media-zoom,
+.media-frame:hover img {
+  transform: scale(1.06);
+}
+
+/* Floating bounce for scroll cue */
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+.animate-nudge { animation: nudge 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drift,
+  .animate-drift-slow,
+  .animate-marquee,
+  .animate-rise,
+  .animate-kenburns,
+  .animate-nudge {
+    animation: none;
+  }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
 }
